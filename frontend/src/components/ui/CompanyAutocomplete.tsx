@@ -108,7 +108,7 @@ export function CompanyAutocomplete({ selected, onSelect, error }: CompanyAutoco
           }}
           onKeyDown={handleKeyDown}
           placeholder="Search company name or ticker (e.g. TCS, Reliance, NVIDIA, Apple)…"
-          className={`w-full rounded-[var(--radius-md)] border py-2.5 pr-9 text-sm ${selected ? "pl-11 font-medium" : "pl-9"}`}
+          className={`w-full rounded-[var(--radius-md)] border py-2.5 pr-9 text-sm ${selected ? "pl-12 font-medium" : "pl-9"}`}
           style={{
             backgroundColor: "var(--bg-surface)",
             borderColor: error ? "var(--bear)" : "var(--border-strong)",

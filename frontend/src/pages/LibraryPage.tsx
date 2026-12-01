@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Bookmark, Download, FilePlus2, MessageSquareText, Search } from "lucide-react";
+import { Bookmark, Download, FilePlus2, MessageSquareText, Search, Trash2 } from "lucide-react";
 import { api } from "../services/api";
 import type { OverallStance, ResearchListItem, ResearchStatus } from "../types/api";
 import { exportReportToPdf } from "../utils/exportPdf";
 import { formatDate, isTerminalStatus } from "../utils/format";
-import { getBookmarkedIds, toggleBookmark } from "../utils/workspaceStore";
+import { getBookmarkedIds, removeReportLocalState, toggleBookmark } from "../utils/workspaceStore";
 import { Button, EmptyState, ErrorState, SkeletonRows, StanceBadge, StatusBadge } from "../components/ui/Primitives";
 import { useToast } from "../components/ui/Toast";
 
@@ -43,6 +43,7 @@ export function LibraryPage() {
   const [error, setError] = useState<string | null>(null);
   const [bookmarks, setBookmarks] = useState<string[]>(() => getBookmarkedIds());
   const [exportingId, setExportingId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -107,6 +108,25 @@ export function LibraryPage() {
   const handleToggleBookmark = (id: string) => {
     const next = toggleBookmark(id);
     setBookmarks(next);
+  };
+
+  const handleDelete = async (item: ResearchListItem) => {
+    const ok = window.confirm(`Delete the research report for ${item.companyName ?? item.symbol} (${item.symbol})? This cannot be undone.`);
+    if (!ok) return;
+
+    setDeletingId(item.id);
+    try {
+      await api.deleteResearch(item.id);
+      removeReportLocalState(item.id);
+      setBookmarks(getBookmarkedIds());
+      setItems((prev) => prev.filter((x) => x.id !== item.id));
+      setTotal((prev) => Math.max(0, prev - 1));
+      notify(`Deleted ${item.symbol} report.`, "info");
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Failed to delete report.", "error");
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   return (
@@ -347,6 +367,17 @@ export function LibraryPage() {
                             </button>
                           </>
                         )}
+                        <button
+                          type="button"
+                          onClick={() => void handleDelete(item)}
+                          disabled={deletingId === item.id}
+                          aria-label={`Delete ${item.symbol} report`}
+                          title="Delete report"
+                          className="rounded-[var(--radius-sm)] p-1.5 transition-colors hover:bg-[var(--bear-bg)] hover:text-[var(--bear)] disabled:opacity-40"
+                          style={{ color: "var(--text-muted)" }}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
                         <Button variant="secondary" size="sm" onClick={() => navigate(dest)}>
                           {isDone ? "Open" : "Track"}
                         </Button>

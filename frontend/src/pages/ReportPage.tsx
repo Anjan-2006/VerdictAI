@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Bookmark, Download, ExternalLink, MessageSquareText } from "lucide-react";
+import { ArrowLeft, Bookmark, Download, ExternalLink, MessageSquareText, Trash2 } from "lucide-react";
 import { api } from "../services/api";
 import type { ResearchDocument } from "../types/api";
 import { exportReportToPdf } from "../utils/exportPdf";
+import { sanitizeHttpUrl } from "../utils/sourceLinks";
 import {
   formatCurrencyCompact,
   formatDate,
@@ -12,7 +13,7 @@ import {
   formatPrice,
   isTerminalStatus,
 } from "../utils/format";
-import { getBookmarkedIds, recordRecentlyViewed, toggleBookmark } from "../utils/workspaceStore";
+import { getBookmarkedIds, recordRecentlyViewed, removeReportLocalState, toggleBookmark } from "../utils/workspaceStore";
 import { CompanyLogo } from "../components/ui/CompanyLogo";
 import { Button, ErrorState, SkeletonRows, StanceBadge, StatusBadge } from "../components/ui/Primitives";
 import { useToast } from "../components/ui/Toast";
@@ -44,6 +45,7 @@ export function ReportPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isBookmarked, setIsBookmarked] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   // Closed by default so the report remains the centre of the experience; opens on Ask AI click or #ask-ai link
   const [chatOpen, setChatOpen] = useState(hash === "#ask-ai");
   const [chatWidth, setChatWidth] = useState(360);
@@ -223,6 +225,36 @@ export function ReportPage() {
                   <MessageSquareText className="h-3.5 w-3.5" />
                   {chatOpen ? "Hide AI" : "Ask AI"}
                 </Button>
+                <button
+                  type="button"
+                  disabled={deleting}
+                  onClick={async () => {
+                    const ok = window.confirm(
+                      `Delete the research report for ${report.companyName ?? report.symbol} (${report.symbol})? This cannot be undone.`,
+                    );
+                    if (!ok) return;
+                    setDeleting(true);
+                    try {
+                      await api.deleteResearch(doc.id);
+                      removeReportLocalState(doc.id);
+                      notify(`Deleted ${report.symbol} report.`, "info");
+                      navigate("/library", { replace: true });
+                    } catch (err) {
+                      notify(err instanceof Error ? err.message : "Failed to delete report.", "error");
+                      setDeleting(false);
+                    }
+                  }}
+                  aria-label="Delete report"
+                  title="Delete report"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] border transition-colors hover:bg-[var(--bear-bg)] hover:text-[var(--bear)] disabled:opacity-40"
+                  style={{
+                    backgroundColor: "var(--bg-surface)",
+                    borderColor: "var(--border-strong)",
+                    color: "var(--text-secondary)",
+                  }}
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
               </div>
             </div>
 
@@ -235,9 +267,9 @@ export function ReportPage() {
               {doc.durationMs != null && <span>Runtime {formatDuration(doc.durationMs)}</span>}
               {profile?.sector && <span>{profile.sector}</span>}
               {profile?.industry && <span>{profile.industry}</span>}
-              {profile?.website && (
+              {sanitizeHttpUrl(profile?.website) && (
                 <a
-                  href={profile.website}
+                  href={sanitizeHttpUrl(profile?.website)!}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:underline"

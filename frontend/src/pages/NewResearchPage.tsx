@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { AlertCircle } from "lucide-react";
 import { findCuratedCompany, type CuratedCompany } from "../data/companies";
 import { api, ApiClientError } from "../services/api";
+import { validateQuestionForCompany } from "../utils/questionValidation";
 import { CompanyAutocomplete } from "../components/ui/CompanyAutocomplete";
 import { Button } from "../components/ui/Primitives";
 import { useToast } from "../components/ui/Toast";
@@ -24,6 +25,11 @@ export function NewResearchPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
+  const relevanceCheck = useMemo(
+    () => validateQuestionForCompany(selectedCompany, question),
+    [selectedCompany, question],
+  );
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setSubmitError(null);
@@ -38,6 +44,8 @@ export function NewResearchPage() {
       nextErrors.question = "Question must be at least 5 characters, or leave blank for a general profile.";
     } else if (cleanedQuestion.length > 500) {
       nextErrors.question = "Question must be 500 characters or fewer.";
+    } else if (relevanceCheck.status !== "valid") {
+      nextErrors.question = relevanceCheck.message ?? "Your investment question must match the selected company.";
     }
 
     setFieldErrors(nextErrors);
@@ -115,16 +123,39 @@ export function NewResearchPage() {
               setQuestion(e.target.value);
               if (fieldErrors.question) setFieldErrors((p) => ({ ...p, question: undefined }));
             }}
-            placeholder="Is NVIDIA's growth sustainable over the next five years?"
-            aria-invalid={Boolean(fieldErrors.question)}
+            placeholder={
+              selectedCompany
+                ? `Ask an investment question about ${selectedCompany.name} (${selectedCompany.symbol})…`
+                : "Is NVIDIA's growth sustainable over the next five years?"
+            }
+            aria-invalid={Boolean(fieldErrors.question || relevanceCheck.status !== "valid")}
             className="w-full resize-y rounded-[var(--radius-md)] border px-3.5 py-2.5 text-sm leading-relaxed"
             style={{
               backgroundColor: "var(--bg-surface)",
-              borderColor: fieldErrors.question ? "var(--bear)" : "var(--border-strong)",
+              borderColor:
+                fieldErrors.question || relevanceCheck.status === "mismatch"
+                  ? "var(--bear)"
+                  : relevanceCheck.status === "ambiguous"
+                    ? "var(--warn)"
+                    : "var(--border-strong)",
               color: "var(--text-primary)",
             }}
           />
-          {fieldErrors.question && (
+          {relevanceCheck.status !== "valid" && (
+            <div
+              role="alert"
+              className="flex items-start gap-2 rounded-[var(--radius-md)] border px-3.5 py-2.5 text-xs leading-relaxed"
+              style={
+                relevanceCheck.status === "mismatch"
+                  ? { backgroundColor: "var(--bear-bg)", borderColor: "var(--bear-border)", color: "var(--bear)" }
+                  : { backgroundColor: "var(--warn-bg)", borderColor: "var(--warn-border)", color: "var(--warn)" }
+              }
+            >
+              <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <span>{relevanceCheck.message}</span>
+            </div>
+          )}
+          {fieldErrors.question && relevanceCheck.status === "valid" && (
             <p className="text-xs" style={{ color: "var(--bear)" }}>
               {fieldErrors.question}
             </p>
@@ -135,7 +166,7 @@ export function NewResearchPage() {
           <p className="text-xs" style={{ color: "var(--text-muted)" }}>
             Full multi-agent analysis typically completes in 1–3 minutes.
           </p>
-          <Button type="submit" variant="primary" size="lg" loading={submitting}>
+          <Button type="submit" variant="primary" size="lg" loading={submitting} disabled={relevanceCheck.status !== "valid"}>
             Analyze company
           </Button>
         </div>

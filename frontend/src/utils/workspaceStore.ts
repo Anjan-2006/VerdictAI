@@ -70,3 +70,15 @@ export function clearReportChatHistory(reportId: string): void {
   }
 }
 
+export function removeReportLocalState(reportId: string): void {
+  writeJson(
+    RECENT_KEY,
+    getRecentlyViewedIds().filter((x) => x !== reportId),
+  );
+  writeJson(
+    BOOKMARK_KEY,
+    getBookmarkedIds().filter((x) => x !== reportId),
+  );
+  clearReportChatHistory(reportId);
+}
+

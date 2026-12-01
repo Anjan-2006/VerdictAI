@@ -132,6 +132,14 @@ export const api = {
     return res.data;
   },
 
+  async deleteResearch(id: string): Promise<{ deleted: boolean; id: string; symbol: string }> {
+    const res = await request<{ success: boolean; data: { deleted: boolean; id: string; symbol: string } }>(
+      `/api/research/${encodeURIComponent(id)}`,
+      { method: "DELETE" },
+    );
+    return res.data;
+  },
+
   /**
    * Report-specific AI Assistant endpoint (requires backend POST /api/research/:id/chat).
    * Never simulates or fabricates AI responses if the backend endpoint is not yet implemented.

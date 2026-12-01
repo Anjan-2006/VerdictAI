@@ -161,5 +161,68 @@ describe("REST API & MongoDB integration", () => {
     expect(missing.status).toBe(404);
     expect(missing.body.error.code).toBe("NOT_FOUND");
   });
+
+  it("POST /api/research rejects company/question mismatch without creating a record", async () => {
+    const res = await request(app)
+      .post("/api/research")
+      .send({ symbol: "NVDA", question: "Is TCS a good long-term investment?" });
+
+    expect(res.status).toBe(400);
+    expect(res.body.success).toBe(false);
+    expect(res.body.error.code).toBe("COMPANY_QUESTION_MISMATCH");
+
+    const count = await ResearchModel.countDocuments({});
+    expect(count).toBe(0);
+  });
+
+  it("POST /api/research/:id/chat enforces strict body schema and blocks out-of-scope chat queries", async () => {
+    const created = await request(app)
+      .post("/api/research")
+      .send({ symbol: "NVDA", question: "Is NVIDIA's growth sustainable?" });
+    expect(created.status).toBe(201);
+    const id = created.body.data.id as string;
+
+    // Extra field attempting to override report context is rejected
+    const injected = await request(app)
+      .post(`/api/research/${id}/chat`)
+      .send({ message: "Explain the verdict", reportId: new mongoose.Types.ObjectId().toHexString() });
+    expect(injected.status).toBe(400);
+    expect(injected.body.error.code).toBe("VALIDATION_ERROR");
+
+    // Cross-company question blocked cleanly at backend
+    const crossCompany = await request(app)
+      .post(`/api/research/${id}/chat`)
+      .send({ message: "Is Apple a good investment?" });
+    expect(crossCompany.status).toBe(200);
+    expect(crossCompany.body.data.scopeBlocked).toBe(true);
+    expect(crossCompany.body.data.blockReason).toBe("cross_company");
+
+    // Live price question blocked cleanly at backend
+    const livePrice = await request(app)
+      .post(`/api/research/${id}/chat`)
+      .send({ message: "What is the live stock price right now?" });
+    expect(livePrice.status).toBe(200);
+    expect(livePrice.body.data.scopeBlocked).toBe(true);
+    expect(livePrice.body.data.blockReason).toBe("live_market");
+  });
+
+  it("DELETE /api/research/:id deletes a persisted report and returns 404 thereafter", async () => {
+    const created = await request(app)
+      .post("/api/research")
+      .send({ symbol: "NVDA", question: "Is NVIDIA's growth sustainable?" });
+    expect(created.status).toBe(201);
+    const id = created.body.data.id as string;
+
+    const del = await request(app).delete(`/api/research/${id}`);
+    expect(del.status).toBe(200);
+    expect(del.body.data.deleted).toBe(true);
+    expect(del.body.data.id).toBe(id);
+
+    const after = await request(app).get(`/api/research/${id}`);
+    expect(after.status).toBe(404);
+
+    const delAgain = await request(app).delete(`/api/research/${id}`);
+    expect(delAgain.status).toBe(404);
+  });
 });
 

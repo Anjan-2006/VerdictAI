@@ -84,7 +84,6 @@ export function ResearchProgressPage() {
   const [loading, setLoading] = useState(true);
   const [fatalError, setFatalError] = useState<string | null>(null);
   const [pollWarning, setPollWarning] = useState<string | null>(null);
-  const [elapsedMs, setElapsedMs] = useState<number>(0);
   const timerRef = useRef<number | null>(null);
 
   const fetchStatus = useCallback(async () => {
@@ -149,16 +148,6 @@ export function ResearchProgressPage() {
     };
   }, [id]);
 
-  // Live elapsed counter while running
-  useEffect(() => {
-    if (!statusData || isTerminalStatus(statusData.status)) return;
-    const anchor = new Date(statusData.startedAt ?? statusData.createdAt).getTime();
-    const tick = () => setElapsedMs(Math.max(0, Date.now() - anchor));
-    tick();
-    const iv = window.setInterval(tick, 1000);
-    return () => window.clearInterval(iv);
-  }, [statusData]);
-
   if (loading) {
     return (
       <div className="mx-auto max-w-3xl space-y-6">
@@ -197,10 +186,8 @@ export function ResearchProgressPage() {
             <StatusBadge status={statusData.status} />
           </div>
           <p className="mt-1.5 text-sm tabular-nums" style={{ color: "var(--text-secondary)" }}>
-            Started {formatDateTime(statusData.startedAt ?? statusData.createdAt)} ·{" "}
-            {terminal
-              ? `Finished in ${formatDuration(statusData.durationMs)}`
-              : `Elapsed ${formatDuration(elapsedMs)}`}
+            Started {formatDateTime(statusData.startedAt ?? statusData.createdAt)}
+            {terminal && statusData.durationMs != null ? ` · Completed in ${formatDuration(statusData.durationMs)}` : ""}
           </p>
         </div>
 

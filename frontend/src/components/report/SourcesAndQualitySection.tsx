@@ -1,7 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import type { FinalReport, RecoveredMetric, ResearchDocument } from "../../types/api";
 import { formatDate } from "../../utils/format";
-import { resolveVerifiableSourceUrl } from "../../utils/sourceLinks";
+import { resolveVerifiableSourceUrl, sanitizeHttpUrl } from "../../utils/sourceLinks";
 
 export function SourcesAndQualitySection({ report, doc }: { report: FinalReport; doc: ResearchDocument }) {
   const finSources = report.sources.filter((s) => s.type === "financial_data");
@@ -214,16 +214,20 @@ export function SourcesAndQualitySection({ report, doc }: { report: FinalReport;
                         </span>
                       </td>
                       <td className="px-3.5 py-2.5">
-                        <a
-                          href={m.sourceUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 hover:underline"
-                          style={{ color: "var(--accent-primary)" }}
-                        >
+                        {sanitizeHttpUrl(m.sourceUrl) ? (
+                          <a
+                            href={sanitizeHttpUrl(m.sourceUrl)!}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 hover:underline"
+                            style={{ color: "var(--accent-primary)" }}
+                          >
+                            <span>{m.sourceTitle}</span>
+                            <ExternalLink className="h-3 w-3 shrink-0" />
+                          </a>
+                        ) : (
                           <span>{m.sourceTitle}</span>
-                          <ExternalLink className="h-3 w-3 shrink-0" />
-                        </a>
+                        )}
                       </td>
                     </tr>
                   ))}

@@ -1,5 +1,20 @@
 import type { SourceReference } from "../types/api";
 
+export function sanitizeHttpUrl(raw?: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 function extractDisplayDomain(url: string): string | null {
   try {
     const parsed = new URL(url);
@@ -11,8 +26,9 @@ function extractDisplayDomain(url: string): string | null {
 
 /**
  * Resolves internal API URLs (e.g. http://127.0.0.1:8001/api/v1/... or key-gated FMP JSON endpoints)
- * into real, human-verifiable public financial pages so users can independently verify every figure.
- * Real external web/filing URLs (IR PDFs, NSE, WSJ, Reuters, etc.) are preserved untouched.
+ * and rejects any unsafe/non-HTTP schemes (such as file:// or javascript:), converting them into
+ * real, human-verifiable public financial pages so users can independently verify every figure.
+ * Real external web/filing HTTPS URLs (IR PDFs, NSE, WSJ, Reuters, etc.) are preserved untouched.
  */
 export function resolveVerifiableSourceUrl(source: Pick<SourceReference, "url" | "title" | "provider" | "type">, symbol: string): {
   url: string;
@@ -20,14 +36,16 @@ export function resolveVerifiableSourceUrl(source: Pick<SourceReference, "url" |
   domain: string;
   isPublicVerificationLink: boolean;
 } {
-  const rawUrl = source.url || "";
+  const safeUrl = sanitizeHttpUrl(source.url);
+  const rawUrl = safeUrl || "";
   const isInternalApi =
+    !safeUrl ||
     /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//i.test(rawUrl) ||
     /^https?:\/\/financialmodelingprep\.com\/stable\//i.test(rawUrl);
 
-  if (!isInternalApi) {
-    const domain = extractDisplayDomain(rawUrl) ?? source.provider;
-    return { url: rawUrl, label: domain, domain, isPublicVerificationLink: true };
+  if (!isInternalApi && safeUrl) {
+    const domain = extractDisplayDomain(safeUrl) ?? source.provider;
+    return { url: safeUrl, label: domain, domain, isPublicVerificationLink: true };
   }
 
   const sym = encodeURIComponent(symbol.toUpperCase());

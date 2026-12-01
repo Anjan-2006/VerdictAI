@@ -12,9 +12,9 @@ import {
 
 const SUGGESTED_QUESTIONS = [
   "Why did the Arbiter give this verdict?",
-  "Explain the company's cash flow.",
-  "What are the biggest risks?",
   "Why do the Bull and Bear Agents disagree?",
+  "Explain the company's cash flow and balance sheet.",
+  "What are the biggest risks identified in this report?",
   "Explain the financial ratios in simple terms.",
 ];
 
@@ -26,9 +26,15 @@ interface ReportChatPanelProps {
   onToggleWide?: () => void;
 }
 
+function normalizeCitationLinks(content: string): string {
+  // Convert any [F4](http://...#source-F4) markdown links into clean [F4] tags
+  return content.replace(/\[([FS]\d+)\]\([^)]+\)/gi, "[$1]");
+}
+
 function extractInlineCitationIds(content: string, sourceMap: Map<string, SourceReference>): string[] {
+  const normalized = normalizeCitationLinks(content);
   const found = new Set<string>();
-  const blocks = content.matchAll(/\[([^\]]+)\]/g);
+  const blocks = normalized.matchAll(/\[([^\]]+)\]/g);
   for (const block of blocks) {
     const ids = block[1].matchAll(/\b([FS]\d+)\b/gi);
     for (const m of ids) {
@@ -39,43 +45,203 @@ function extractInlineCitationIds(content: string, sourceMap: Map<string, Source
   return [...found];
 }
 
-function renderReplyWithInlineCitations(content: string, sourceMap: Map<string, SourceReference>): ReactNode {
-  const parts = content.split(/(\[[FS]\d+(?:\s*,\s*[FS]\d+)*\])/gi);
-  return parts.map((part, idx) => {
-    const bracketMatch = part.match(/^\[([FS]\d+(?:\s*,\s*[FS]\d+)*)\]$/i);
-    if (!bracketMatch) return <span key={idx}>{part}</span>;
+function renderInlineFormatting(text: string, sourceMap: Map<string, SourceReference>, keyPrefix: string): ReactNode[] {
+  // Tokenize **bold** and [F4] / [F4, S6] citations cleanly
+  const normalized = normalizeCitationLinks(text);
+  const tokens = normalized.split(/(\*\*[^*]+\*\*|\[[FS]\d+(?:\s*,\s*[FS]\d+)*\])/gi);
 
-    const ids = bracketMatch[1]
-      .split(",")
-      .map((s) => s.trim().toUpperCase())
-      .filter((id) => sourceMap.has(id));
+  return tokens.map((tok, i) => {
+    const key = `${keyPrefix}-${i}`;
+    if (tok.startsWith("**") && tok.endsWith("**") && tok.length > 4) {
+      return (
+        <strong key={key} className="font-semibold" style={{ color: "var(--text-primary)" }}>
+          {renderInlineFormatting(tok.slice(2, -2), sourceMap, `${key}-b`)}
+        </strong>
+      );
+    }
 
-    if (ids.length === 0) return <span key={idx}>{part}</span>;
+    const bracketMatch = tok.match(/^\[([FS]\d+(?:\s*,\s*[FS]\d+)*)\]$/i);
+    if (bracketMatch) {
+      const ids = bracketMatch[1]
+        .split(",")
+        .map((s) => s.trim().toUpperCase())
+        .filter((id) => sourceMap.has(id));
 
-    return (
-      <span key={idx} className="mx-0.5 inline-flex flex-wrap items-center gap-1 align-baseline">
-        {ids.map((id) => {
-          const isFinancial = id.startsWith("F");
-          const src = sourceMap.get(id);
-          return (
-            <a
-              key={`${idx}-${id}`}
-              href={`#source-${id}`}
-              title={src ? `${id}: ${src.title}` : `Jump to source ${id}`}
-              className="inline-flex items-center rounded-[var(--radius-sm)] border px-1 py-0.5 text-[10px] font-semibold tabular-nums leading-none transition-opacity hover:opacity-80"
-              style={{
-                backgroundColor: isFinancial ? "var(--accent-primary-soft)" : "var(--bg-subtle)",
-                borderColor: isFinancial ? "var(--accent-primary-border)" : "var(--border-subtle)",
-                color: isFinancial ? "var(--accent-primary)" : "var(--text-secondary)",
-              }}
-            >
-              {id}
-            </a>
-          );
-        })}
-      </span>
-    );
+      if (ids.length > 0) {
+        return (
+          <span key={key} className="mx-0.5 inline-flex flex-wrap items-center gap-1 align-baseline">
+            {ids.map((id) => {
+              const isFinancial = id.startsWith("F");
+              const src = sourceMap.get(id);
+              return (
+                <a
+                  key={`${key}-${id}`}
+                  href={`#source-${id}`}
+                  title={src ? `${id}: ${src.title}` : `Jump to source ${id}`}
+                  className="inline-flex items-center rounded-[var(--radius-sm)] border px-1 py-0.5 text-[10px] font-semibold tabular-nums leading-none transition-opacity hover:opacity-80"
+                  style={{
+                    backgroundColor: isFinancial ? "var(--accent-primary-soft)" : "var(--bg-subtle)",
+                    borderColor: isFinancial ? "var(--accent-primary-border)" : "var(--border-subtle)",
+                    color: isFinancial ? "var(--accent-primary)" : "var(--text-secondary)",
+                  }}
+                >
+                  {id}
+                </a>
+              );
+            })}
+          </span>
+        );
+      }
+    }
+
+    return <span key={key}>{tok}</span>;
   });
+}
+
+function isPipeRow(line: string): boolean {
+  const t = line.trim();
+  return t.startsWith("|") && t.endsWith("|") && t.split("|").length >= 3;
+}
+
+function isPipeSeparator(line: string): boolean {
+  const t = line.trim();
+  return /^\|[\s:|-]+\|$/.test(t);
+}
+
+/**
+ * Renders assistant replies cleanly as formatted paragraphs, bullet lists, headings,
+ * bold highlights, inline citation pills, and converts any stray Markdown pipe tables
+ * into clean readable cards so raw pipes or asterisks are never shown to the user.
+ */
+function renderFormattedAssistantReply(content: string, sourceMap: Map<string, SourceReference>): ReactNode {
+  const lines = normalizeCitationLinks(content).split(/\r?\n/);
+  const blocks: ReactNode[] = [];
+  let idx = 0;
+
+  while (idx < lines.length) {
+    const raw = lines[idx];
+    const trimmed = raw.trim();
+
+    if (!trimmed) {
+      idx++;
+      continue;
+    }
+
+    // Markdown pipe table -> render as clean stacked rows (no raw | characters)
+    if (isPipeRow(trimmed)) {
+      const tableLines: string[] = [];
+      while (idx < lines.length && isPipeRow(lines[idx].trim())) {
+        tableLines.push(lines[idx].trim());
+        idx++;
+      }
+      const parsedRows = tableLines
+        .filter((l) => !isPipeSeparator(l))
+        .map((l) =>
+          l
+            .slice(1, -1)
+            .split("|")
+            .map((cell) => cell.trim()),
+        );
+      const [headerRow, ...dataRows] = parsedRows;
+      const bodyRows = dataRows.length > 0 ? dataRows : parsedRows;
+      blocks.push(
+        <div
+          key={`tbl-${idx}`}
+          className="space-y-1.5 rounded-[var(--radius-sm)] border p-2.5"
+          style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
+        >
+          {bodyRows.map((cells, rIdx) => {
+            const title = cells[0] || "";
+            const rest = cells.slice(1).filter(Boolean);
+            return (
+              <div
+                key={`row-${rIdx}`}
+                className={rIdx > 0 ? "border-t pt-1.5" : ""}
+                style={rIdx > 0 ? { borderColor: "var(--border-subtle)" } : undefined}
+              >
+                <div className="text-[12.5px] leading-snug">
+                  {title && (
+                    <span className="font-semibold" style={{ color: "var(--text-primary)" }}>
+                      {renderInlineFormatting(title, sourceMap, `tc-${idx}-${rIdx}-0`)}
+                      {rest.length > 0 ? ": " : ""}
+                    </span>
+                  )}
+                  {rest.map((cell, cIdx) => (
+                    <span key={cIdx} style={{ color: "var(--text-secondary)" }}>
+                      {cIdx > 0 ? " " : ""}
+                      {renderInlineFormatting(cell, sourceMap, `tc-${idx}-${rIdx}-${cIdx + 1}`)}
+                    </span>
+                  ))}
+                </div>
+                {headerRow && dataRows.length === 0 && null}
+              </div>
+            );
+          })}
+        </div>,
+      );
+      continue;
+    }
+
+    // Headings (# / ## / ###)
+    const headingMatch = trimmed.match(/^#{1,3}\s+(.+)$/);
+    if (headingMatch) {
+      blocks.push(
+        <div key={`h-${idx}`} className="pt-1 text-xs font-semibold" style={{ color: "var(--text-primary)" }}>
+          {renderInlineFormatting(headingMatch[1], sourceMap, `ht-${idx}`)}
+        </div>,
+      );
+      idx++;
+      continue;
+    }
+
+    // Unordered bullet list
+    if (/^[-*•]\s+/.test(trimmed)) {
+      const items: string[] = [];
+      while (idx < lines.length && /^[-*•]\s+/.test(lines[idx].trim())) {
+        items.push(lines[idx].trim().replace(/^[-*•]\s+/, ""));
+        idx++;
+      }
+      blocks.push(
+        <ul key={`ul-${idx}`} className="list-disc space-y-1 pl-4">
+          {items.map((item, li) => (
+            <li key={li} className="leading-relaxed">
+              {renderInlineFormatting(item, sourceMap, `uli-${idx}-${li}`)}
+            </li>
+          ))}
+        </ul>,
+      );
+      continue;
+    }
+
+    // Numbered list
+    if (/^\d+[.)]\s+/.test(trimmed)) {
+      const items: string[] = [];
+      while (idx < lines.length && /^\d+[.)]\s+/.test(lines[idx].trim())) {
+        items.push(lines[idx].trim().replace(/^\d+[.)]\s+/, ""));
+        idx++;
+      }
+      blocks.push(
+        <ol key={`ol-${idx}`} className="list-decimal space-y-1 pl-4">
+          {items.map((item, li) => (
+            <li key={li} className="leading-relaxed">
+              {renderInlineFormatting(item, sourceMap, `oli-${idx}-${li}`)}
+            </li>
+          ))}
+        </ol>,
+      );
+      continue;
+    }
+
+    // Normal paragraph
+    blocks.push(
+      <p key={`p-${idx}`} className="leading-relaxed">
+        {renderInlineFormatting(trimmed, sourceMap, `pt-${idx}`)}
+      </p>,
+    );
+    idx++;
+  }
+
+  return <div className="space-y-2">{blocks}</div>;
 }
 
 /**
@@ -196,7 +362,7 @@ export function ReportChatPanel({ doc, report, onClose, isWide, onToggleWide }: 
             <span className="truncate">Ask AI About This Report</span>
           </div>
           <p className="mt-0.5 text-[11px] leading-snug" style={{ color: "var(--text-secondary)" }}>
-            Grounded in {report.symbol}&apos;s report data &amp; {report.sources.length} sources.
+            Restricted to {report.symbol}&apos;s report &amp; {report.sources.length} cited sources.
           </p>
         </div>
 
@@ -247,7 +413,7 @@ export function ReportChatPanel({ doc, report, onClose, isWide, onToggleWide }: 
         {messages.length === 0 ? (
           <div className="space-y-3 py-2">
             <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-              Ask follow-up questions while reading {report.companyName ?? report.symbol}&apos;s report.
+              Ask follow-up questions to understand {report.companyName ?? report.symbol}&apos;s report in simpler terms.
             </p>
             <div className="space-y-1.5">
               {SUGGESTED_QUESTIONS.map((q) => (
@@ -298,8 +464,12 @@ export function ReportChatPanel({ doc, report, onClose, isWide, onToggleWide }: 
                         }
                   }
                 >
-                  <div className="whitespace-pre-wrap break-words">
-                    {m.role === "assistant" ? renderReplyWithInlineCitations(m.content, sourceMap) : m.content}
+                  <div className="break-words">
+                    {m.role === "assistant" ? (
+                      renderFormattedAssistantReply(m.content, sourceMap)
+                    ) : (
+                      <span className="whitespace-pre-wrap">{m.content}</span>
+                    )}
                   </div>
 
                   {m.role === "assistant" && citedSources.length > 0 && (

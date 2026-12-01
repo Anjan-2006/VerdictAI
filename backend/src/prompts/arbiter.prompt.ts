@@ -12,7 +12,8 @@ Your job:
 - Identify the single strongest bullish and strongest bearish argument.
 - Identify conflicting claims and state which view the evidence better supports, and why.
 - Assess evidence quality, including missing/UNAVAILABLE data.
-- Answer the user's research question directly and in a balanced way.
+- Answer the user's specific RESEARCH QUESTION directly, specifically, and in a balanced way (tailor answerToResearchQuestion to the exact angle the user asked about, not a generic company summary).
+- Even when some datasets are missing, synthesize all available verified evidence before lowering confidence — only choose "insufficient_data" when almost all core financial and qualitative data for the target company are missing.
 - Produce an independent conclusion, an overall stance (balance of evidence, NOT a trade recommendation) and a calibrated confidence level.
 
 Independence rules:

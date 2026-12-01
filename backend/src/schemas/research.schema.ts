@@ -11,9 +11,9 @@ export const symbolSchema = z
   .string({ error: "symbol is required" })
   .trim()
   .min(1, "symbol is required")
-  .max(12, "symbol is too long")
+  .max(20, "symbol is too long")
   .transform((s) => s.toUpperCase())
-  .refine((s) => /^[A-Z0-9][A-Z0-9.\-^]{0,11}$/.test(s), {
+  .refine((s) => /^[A-Z0-9][A-Z0-9.\-^]{0,19}$/.test(s), {
     message: "symbol must be a ticker such as NVDA, BRK.B or RELIANCE.NS (letters, digits, '.', '-')",
   });
 
@@ -58,22 +58,24 @@ export const listResearchQuerySchema = z.object({
 });
 export type ListResearchQuery = z.infer<typeof listResearchQuerySchema>;
 
-export const chatReportBodySchema = z.object({
-  message: z
-    .string({ error: "message is required" })
-    .trim()
-    .min(2, "message must be at least 2 characters")
-    .max(1000, "message must be at most 1000 characters"),
-  history: z
-    .array(
-      z.object({
-        role: z.enum(["user", "assistant"]),
-        content: z.string().trim().min(1).max(4000),
-      }),
-    )
-    .max(20)
-    .optional()
-    .default([]),
-});
+export const chatReportBodySchema = z
+  .object({
+    message: z
+      .string({ error: "message is required" })
+      .trim()
+      .min(2, "message must be at least 2 characters")
+      .max(1000, "message must be at most 1000 characters"),
+    history: z
+      .array(
+        z.object({
+          role: z.enum(["user", "assistant"]),
+          content: z.string().trim().min(1).max(4000),
+        }),
+      )
+      .max(20)
+      .optional()
+      .default([]),
+  })
+  .strict();
 export type ChatReportBody = z.infer<typeof chatReportBodySchema>;
 

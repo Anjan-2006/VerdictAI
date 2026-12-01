@@ -31,32 +31,34 @@ export function DebateAndArbiterSection({ report }: { report: FinalReport }) {
               {bull.thesis}
             </blockquote>
 
-            <div className="space-y-3">
-              <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
-                Core bullish arguments
-              </h3>
-              <ul className="divide-y divide-[var(--border-subtle)] rounded-[var(--radius-md)] border" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
-                {bull.bullishArguments.map((a, i) => (
-                  <li key={i} className="p-4">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="text-sm font-medium" style={{ color: "var(--text-primary)" }}>
-                        {a.argument}
-                      </span>
-                      <span
-                        className="rounded-[var(--radius-sm)] px-2 py-0.5 text-[11px] font-medium capitalize"
-                        style={{ backgroundColor: "var(--bull-bg)", color: "var(--bull)" }}
-                      >
-                        {a.strength}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                      {a.reasoning}
-                      <CitationPills ids={a.sourceIds} />
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {bull.bullishArguments.length > 0 && (
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
+                  Core bullish arguments
+                </h3>
+                <ul className="divide-y divide-[var(--border-subtle)] rounded-[var(--radius-md)] border" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
+                  {bull.bullishArguments.map((a, i) => (
+                    <li key={i} className="p-4">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="text-sm font-medium" style={{ color: "var(--text-primary)" }}>
+                          {a.argument}
+                        </span>
+                        <span
+                          className="rounded-[var(--radius-sm)] px-2 py-0.5 text-[11px] font-medium capitalize"
+                          style={{ backgroundColor: "var(--bull-bg)", color: "var(--bull)" }}
+                        >
+                          {a.strength}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                        {a.reasoning}
+                        <CitationPills ids={a.sourceIds} />
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {bull.growthOpportunities.length > 0 && (
@@ -132,28 +134,30 @@ export function DebateAndArbiterSection({ report }: { report: FinalReport }) {
               {bear.thesis}
             </blockquote>
 
-            <div className="space-y-3">
-              <h3 className="text-sm font-semibold">Core bearish arguments</h3>
-              <ul className="divide-y divide-[var(--border-subtle)] rounded-[var(--radius-md)] border" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
-                {bear.bearishArguments.map((a, i) => (
-                  <li key={i} className="p-4">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="text-sm font-medium">{a.argument}</span>
-                      <span
-                        className="rounded-[var(--radius-sm)] px-2 py-0.5 text-[11px] font-medium capitalize"
-                        style={{ backgroundColor: "var(--bear-bg)", color: "var(--bear)" }}
-                      >
-                        {a.severity} severity
-                      </span>
-                    </div>
-                    <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                      {a.reasoning}
-                      <CitationPills ids={a.sourceIds} />
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {bear.bearishArguments.length > 0 && (
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold">Core bearish arguments</h3>
+                <ul className="divide-y divide-[var(--border-subtle)] rounded-[var(--radius-md)] border" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
+                  {bear.bearishArguments.map((a, i) => (
+                    <li key={i} className="p-4">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="text-sm font-medium">{a.argument}</span>
+                        <span
+                          className="rounded-[var(--radius-sm)] px-2 py-0.5 text-[11px] font-medium capitalize"
+                          style={{ backgroundColor: "var(--bear-bg)", color: "var(--bear)" }}
+                        >
+                          {a.severity} severity
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                        {a.reasoning}
+                        <CitationPills ids={a.sourceIds} />
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {bear.competitiveThreats.length > 0 && (

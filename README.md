@@ -307,6 +307,7 @@ Access the application at your configured frontend server URL (`<frontend-url>`)
 | `GET` | `/api/research/:id` | Fetch a full research document and final report |
 | `GET` | `/api/research/:id/status` | Poll real-time workflow stage and agent progress |
 | `POST` | `/api/research/:id/chat` | Ask a grounded follow-up question about a completed report (`{ "message": "...", "history": [...] }`) |
+| `DELETE` | `/api/research/:id` | Permanently delete a persisted research report |
 
 ---
 

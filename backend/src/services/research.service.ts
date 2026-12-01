@@ -117,6 +117,13 @@ export async function getResearchStatus(id: string) {
   return { id: String(_id), ...rest };
 }
 
+export async function deleteResearchById(id: string): Promise<{ id: string; symbol: string }> {
+  if (!Types.ObjectId.isValid(id)) throw AppError.badRequest("Invalid research id");
+  const deleted = await ResearchModel.findByIdAndDelete(id, { projection: { symbol: 1 } }).lean();
+  if (!deleted) throw AppError.notFound(`Research ${id} not found`);
+  return { id: String(deleted._id), symbol: deleted.symbol };
+}
+
 export async function listResearch(query: ListResearchQuery) {
   const filter: Record<string, unknown> = {};
   if (query.symbol) filter.symbol = query.symbol;
