@@ -252,21 +252,46 @@ async function executeWithRetry<R>(
         continue;
       }
 
+      const providerDelay = parseRetryDelayMs(err);
+      const isDailyQuotaExhausted =
+        errorType === "rate_limit" &&
+        ((providerDelay != null && providerDelay > 65_000) || /tokens per day|TPD/i.test(errorMessage(err)));
+
+      // If daily quota (TPD) is exhausted on this model, immediately switch to GROQ_MODEL_FALLBACK if available,
+      // otherwise fail fast instead of sleeping 65s repeatedly for a multi-minute/hour daily reset.
+      if (isDailyQuotaExhausted) {
+        if (fallbackModelName && activeModel !== fallbackModelName) {
+          logger.warn(
+            { agent: ctx.agent, fromModel: activeModel, toModel: fallbackModelName, reason: errorMessage(err).slice(0, 220) },
+            "Groq daily token limit reached; switching to GROQ_MODEL_FALLBACK",
+          );
+          activeModel = fallbackModelName;
+          ctx.onModelSwitch(activeModel);
+          ctx.onRetry();
+          attempt = 0;
+          continue;
+        }
+        logger.warn(
+          { agent: ctx.agent, model: activeModel, errorType, reason: errorMessage(err).slice(0, 220) },
+          "Groq daily token limit (TPD) exhausted; failing fast",
+        );
+        throw err;
+      }
+
       const retryable = errorType === "rate_limit" || errorType === "server" || errorType === "timeout";
       if (!retryable || attempt >= ctx.maxRetries) {
         logger.warn(
-          { agent: ctx.agent, model: activeModel, errorType, retryCount: attempt, durationMs: Date.now() - callStarted },
+          { agent: ctx.agent, model: activeModel, errorType, retryCount: attempt, durationMs: Date.now() - callStarted, reason: errorMessage(err).slice(0, 220) },
           "Groq request failed (no further retries)",
         );
         throw err;
       }
 
-      const providerDelay = parseRetryDelayMs(err);
       const delayMs = computeBackoffMs(attempt, providerDelay);
       attempt += 1;
       ctx.onRetry();
       logger.warn(
-        { agent: ctx.agent, model: activeModel, errorType, retryCount: attempt, delayMs, durationMs: Date.now() - callStarted },
+        { agent: ctx.agent, model: activeModel, errorType, retryCount: attempt, delayMs, durationMs: Date.now() - callStarted, reason: errorMessage(err).slice(0, 220) },
         "Groq transient/rate-limit error; waiting before retry",
       );
       await sleep(delayMs);
@@ -325,6 +350,14 @@ export async function invokeStructured<T>(params: StructuredCallParams<T>): Prom
     if (err instanceof ProviderError && err.kind === "auth") throw err;
     const errorType = classifyGroqError(err);
     attempts.push(`tool_calling (${errorType}): ${errorMessage(err).slice(0, 350)}`);
+    if (errorType === "rate_limit") {
+      // Retries & fallback were already exhausted inside executeWithRetry; do not hang another 4+ minutes in json_mode.
+      throw new LlmOutputError(
+        `LLM (${activeModel}) rate-limited on "${params.name}": ${errorMessage(err).slice(0, 250)}`,
+        attempts,
+        { model: activeModel, retryCount, durationMs: Date.now() - started, tokenUsage: totalUsage },
+      );
+    }
     if (errorType === "request_too_large") {
       userPrompt = compactPromptFor413(userPrompt);
     }
@@ -390,7 +423,7 @@ export async function invokeStructured<T>(params: StructuredCallParams<T>): Prom
         userPrompt = compactPromptFor413(userPrompt, 5000);
         continue;
       }
-      if (errorType === "model_not_found") break;
+      if (errorType === "model_not_found" || errorType === "rate_limit") break;
     }
   }
 
