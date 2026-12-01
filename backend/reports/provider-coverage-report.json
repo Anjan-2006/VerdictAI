@@ -1,0 +1,1896 @@
+{
+  "generatedAt": "2026-11-30T16:18:26.390Z",
+  "routingPolicy": {
+    "IN": [
+      "yfinance",
+      "eodhd"
+    ],
+    "US": [
+      "fmp",
+      "yfinance"
+    ],
+    "OTHER": [
+      "yfinance",
+      "eodhd"
+    ]
+  },
+  "symbolsTested": [
+    "RELIANCE.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "NVDA",
+    "AAPL",
+    "7203.T"
+  ],
+  "providerConfig": {
+    "yfinance": true,
+    "fmp": true,
+    "eodhd": true
+  },
+  "results": [
+    {
+      "symbol": "RELIANCE.NS",
+      "market": "IN",
+      "exchange": "NSE",
+      "provider": "yfinance",
+      "providerName": "yfinance",
+      "configured": true,
+      "marketSupported": true,
+      "profile": {
+        "status": "available",
+        "companyName": "Reliance Industries Limited",
+        "exchange": "NSI",
+        "currency": "INR",
+        "sector": "Energy",
+        "industry": "Oil & Gas Refining & Marketing",
+        "missingFields": []
+      },
+      "historicalPrices": {
+        "status": "available",
+        "recordCount": 1236,
+        "earliestDate": "2021-11-30",
+        "latestDate": "2026-11-30",
+        "yearsCovered": 5,
+        "missingOhlcvFields": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "volume": 0
+        },
+        "invalidRecords": 0
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "INR"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyIncome": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 5,
+          "currencies": [
+            "INR"
+          ],
+          "missingKeyFields": []
+        },
+        "annualBalanceSheet": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 4,
+          "currencies": [
+            "INR"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyBalanceSheet": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 4,
+          "currencies": [
+            "INR"
+          ],
+          "missingKeyFields": []
+        },
+        "annualCashFlow": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "INR"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "freeCashFlow"
+          ],
+          "reason": "yfinance returned no quarterly cash flow statements"
+        }
+      },
+      "ratiosStatus": "available",
+      "corporateActions": {
+        "status": "available",
+        "dividendsCount": 31,
+        "splitsCount": 4
+      },
+      "durationMs": 4726,
+      "overallStatus": "PARTIAL",
+      "missingFieldsSummary": []
+    },
+    {
+      "symbol": "RELIANCE.NS",
+      "market": "IN",
+      "exchange": "NSE",
+      "provider": "fmp",
+      "providerName": "Financial Modeling Prep",
+      "configured": true,
+      "marketSupported": false,
+      "overallStatus": "SKIPPED_MARKET",
+      "profile": {
+        "status": "unavailable",
+        "companyName": null,
+        "exchange": null,
+        "currency": null,
+        "sector": null,
+        "industry": null,
+        "missingFields": [],
+        "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+      },
+      "historicalPrices": {
+        "status": "unavailable",
+        "recordCount": 0,
+        "earliestDate": null,
+        "latestDate": null,
+        "yearsCovered": null,
+        "missingOhlcvFields": {},
+        "invalidRecords": 0,
+        "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "quarterlyIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "annualBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "quarterlyBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "annualCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "quarterlyCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        }
+      },
+      "ratiosStatus": "unavailable",
+      "corporateActions": {
+        "status": "unavailable",
+        "dividendsCount": 0,
+        "splitsCount": 0,
+        "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+      },
+      "missingFieldsSummary": [],
+      "durationMs": 0
+    },
+    {
+      "symbol": "RELIANCE.NS",
+      "market": "IN",
+      "exchange": "NSE",
+      "provider": "eodhd",
+      "providerName": "EODHD",
+      "configured": true,
+      "marketSupported": true,
+      "profile": {
+        "status": "unavailable",
+        "companyName": null,
+        "exchange": null,
+        "currency": null,
+        "sector": null,
+        "industry": null,
+        "missingFields": [],
+        "reason": "HTTP 404: Symbol not found"
+      },
+      "historicalPrices": {
+        "status": "unavailable",
+        "recordCount": 0,
+        "earliestDate": null,
+        "latestDate": null,
+        "yearsCovered": null,
+        "missingOhlcvFields": {},
+        "invalidRecords": 0,
+        "reason": "HTTP 404: Ticker Not Found."
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "revenue",
+            "grossProfit",
+            "operatingIncome",
+            "netIncome",
+            "epsDiluted"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "quarterlyIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "revenue",
+            "operatingIncome",
+            "netIncome"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "annualBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "totalAssets",
+            "totalLiabilities",
+            "totalEquity",
+            "totalDebt",
+            "cashAndEquivalents"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "quarterlyBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "totalAssets",
+            "totalEquity",
+            "totalDebt"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "annualCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "capitalExpenditure",
+            "freeCashFlow"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "quarterlyCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "freeCashFlow"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        }
+      },
+      "ratiosStatus": "unavailable",
+      "corporateActions": {
+        "status": "available",
+        "dividendsCount": 0,
+        "splitsCount": 0
+      },
+      "durationMs": 3437,
+      "overallStatus": "UNAVAILABLE",
+      "missingFieldsSummary": []
+    },
+    {
+      "symbol": "TCS.NS",
+      "market": "IN",
+      "exchange": "NSE",
+      "provider": "yfinance",
+      "providerName": "yfinance",
+      "configured": true,
+      "marketSupported": true,
+      "profile": {
+        "status": "available",
+        "companyName": "Tata Consultancy Services Limited",
+        "exchange": "NSI",
+        "currency": "INR",
+        "sector": "Technology",
+        "industry": "Information Technology Services",
+        "missingFields": []
+      },
+      "historicalPrices": {
+        "status": "available",
+        "recordCount": 1236,
+        "earliestDate": "2021-11-30",
+        "latestDate": "2026-11-30",
+        "yearsCovered": 5,
+        "missingOhlcvFields": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "volume": 0
+        },
+        "invalidRecords": 0
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 4,
+          "currencies": [
+            "INR"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyIncome": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 5,
+          "currencies": [
+            "INR"
+          ],
+          "missingKeyFields": []
+        },
+        "annualBalanceSheet": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "INR"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyBalanceSheet": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 6,
+          "currencies": [
+            "INR"
+          ],
+          "missingKeyFields": []
+        },
+        "annualCashFlow": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "INR"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyCashFlow": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 7,
+          "currencies": [
+            "INR"
+          ],
+          "missingKeyFields": []
+        }
+      },
+      "ratiosStatus": "available",
+      "corporateActions": {
+        "status": "available",
+        "dividendsCount": 90,
+        "splitsCount": 3
+      },
+      "durationMs": 3683,
+      "overallStatus": "COMPLETE",
+      "missingFieldsSummary": []
+    },
+    {
+      "symbol": "TCS.NS",
+      "market": "IN",
+      "exchange": "NSE",
+      "provider": "fmp",
+      "providerName": "Financial Modeling Prep",
+      "configured": true,
+      "marketSupported": false,
+      "overallStatus": "SKIPPED_MARKET",
+      "profile": {
+        "status": "unavailable",
+        "companyName": null,
+        "exchange": null,
+        "currency": null,
+        "sector": null,
+        "industry": null,
+        "missingFields": [],
+        "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+      },
+      "historicalPrices": {
+        "status": "unavailable",
+        "recordCount": 0,
+        "earliestDate": null,
+        "latestDate": null,
+        "yearsCovered": null,
+        "missingOhlcvFields": {},
+        "invalidRecords": 0,
+        "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "quarterlyIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "annualBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "quarterlyBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "annualCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "quarterlyCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        }
+      },
+      "ratiosStatus": "unavailable",
+      "corporateActions": {
+        "status": "unavailable",
+        "dividendsCount": 0,
+        "splitsCount": 0,
+        "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+      },
+      "missingFieldsSummary": [],
+      "durationMs": 0
+    },
+    {
+      "symbol": "TCS.NS",
+      "market": "IN",
+      "exchange": "NSE",
+      "provider": "eodhd",
+      "providerName": "EODHD",
+      "configured": true,
+      "marketSupported": true,
+      "profile": {
+        "status": "unavailable",
+        "companyName": null,
+        "exchange": null,
+        "currency": null,
+        "sector": null,
+        "industry": null,
+        "missingFields": [],
+        "reason": "HTTP 404: Symbol not found"
+      },
+      "historicalPrices": {
+        "status": "unavailable",
+        "recordCount": 0,
+        "earliestDate": null,
+        "latestDate": null,
+        "yearsCovered": null,
+        "missingOhlcvFields": {},
+        "invalidRecords": 0,
+        "reason": "HTTP 404: Ticker Not Found."
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "revenue",
+            "grossProfit",
+            "operatingIncome",
+            "netIncome",
+            "epsDiluted"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "quarterlyIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "revenue",
+            "operatingIncome",
+            "netIncome"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "annualBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "totalAssets",
+            "totalLiabilities",
+            "totalEquity",
+            "totalDebt",
+            "cashAndEquivalents"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "quarterlyBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "totalAssets",
+            "totalEquity",
+            "totalDebt"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "annualCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "capitalExpenditure",
+            "freeCashFlow"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "quarterlyCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "freeCashFlow"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        }
+      },
+      "ratiosStatus": "unavailable",
+      "corporateActions": {
+        "status": "available",
+        "dividendsCount": 0,
+        "splitsCount": 0
+      },
+      "durationMs": 1428,
+      "overallStatus": "UNAVAILABLE",
+      "missingFieldsSummary": []
+    },
+    {
+      "symbol": "INFY.NS",
+      "market": "IN",
+      "exchange": "NSE",
+      "provider": "yfinance",
+      "providerName": "yfinance",
+      "configured": true,
+      "marketSupported": true,
+      "profile": {
+        "status": "available",
+        "companyName": "Infosys Limited",
+        "exchange": "NSI",
+        "currency": "INR",
+        "sector": "Technology",
+        "industry": "Information Technology Services",
+        "missingFields": []
+      },
+      "historicalPrices": {
+        "status": "available",
+        "recordCount": 1236,
+        "earliestDate": "2021-11-30",
+        "latestDate": "2026-11-30",
+        "yearsCovered": 5,
+        "missingOhlcvFields": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "volume": 0
+        },
+        "invalidRecords": 0
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyIncome": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 7,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "annualBalanceSheet": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyBalanceSheet": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 7,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "annualCashFlow": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyCashFlow": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 6,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        }
+      },
+      "ratiosStatus": "available",
+      "corporateActions": {
+        "status": "available",
+        "dividendsCount": 63,
+        "splitsCount": 8
+      },
+      "durationMs": 3777,
+      "overallStatus": "COMPLETE",
+      "missingFieldsSummary": []
+    },
+    {
+      "symbol": "INFY.NS",
+      "market": "IN",
+      "exchange": "NSE",
+      "provider": "fmp",
+      "providerName": "Financial Modeling Prep",
+      "configured": true,
+      "marketSupported": false,
+      "overallStatus": "SKIPPED_MARKET",
+      "profile": {
+        "status": "unavailable",
+        "companyName": null,
+        "exchange": null,
+        "currency": null,
+        "sector": null,
+        "industry": null,
+        "missingFields": [],
+        "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+      },
+      "historicalPrices": {
+        "status": "unavailable",
+        "recordCount": 0,
+        "earliestDate": null,
+        "latestDate": null,
+        "yearsCovered": null,
+        "missingOhlcvFields": {},
+        "invalidRecords": 0,
+        "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "quarterlyIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "annualBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "quarterlyBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "annualCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        },
+        "quarterlyCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+        }
+      },
+      "ratiosStatus": "unavailable",
+      "corporateActions": {
+        "status": "unavailable",
+        "dividendsCount": 0,
+        "splitsCount": 0,
+        "reason": "Financial Modeling Prep is configured for US stocks only (skipped for IN)"
+      },
+      "missingFieldsSummary": [],
+      "durationMs": 0
+    },
+    {
+      "symbol": "INFY.NS",
+      "market": "IN",
+      "exchange": "NSE",
+      "provider": "eodhd",
+      "providerName": "EODHD",
+      "configured": true,
+      "marketSupported": true,
+      "profile": {
+        "status": "unavailable",
+        "companyName": null,
+        "exchange": null,
+        "currency": null,
+        "sector": null,
+        "industry": null,
+        "missingFields": [],
+        "reason": "HTTP 404: Symbol not found"
+      },
+      "historicalPrices": {
+        "status": "unavailable",
+        "recordCount": 0,
+        "earliestDate": null,
+        "latestDate": null,
+        "yearsCovered": null,
+        "missingOhlcvFields": {},
+        "invalidRecords": 0,
+        "reason": "HTTP 404: Ticker Not Found."
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "revenue",
+            "grossProfit",
+            "operatingIncome",
+            "netIncome",
+            "epsDiluted"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "quarterlyIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "revenue",
+            "operatingIncome",
+            "netIncome"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "annualBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "totalAssets",
+            "totalLiabilities",
+            "totalEquity",
+            "totalDebt",
+            "cashAndEquivalents"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "quarterlyBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "totalAssets",
+            "totalEquity",
+            "totalDebt"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "annualCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "capitalExpenditure",
+            "freeCashFlow"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "quarterlyCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "freeCashFlow"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        }
+      },
+      "ratiosStatus": "unavailable",
+      "corporateActions": {
+        "status": "available",
+        "dividendsCount": 0,
+        "splitsCount": 0
+      },
+      "durationMs": 1228,
+      "overallStatus": "UNAVAILABLE",
+      "missingFieldsSummary": []
+    },
+    {
+      "symbol": "NVDA",
+      "market": "US",
+      "exchange": "US",
+      "provider": "yfinance",
+      "providerName": "yfinance",
+      "configured": true,
+      "marketSupported": true,
+      "profile": {
+        "status": "available",
+        "companyName": "NVIDIA Corporation",
+        "exchange": "NMS",
+        "currency": "USD",
+        "sector": "Technology",
+        "industry": "Semiconductors",
+        "missingFields": []
+      },
+      "historicalPrices": {
+        "status": "available",
+        "recordCount": 1255,
+        "earliestDate": "2021-11-30",
+        "latestDate": "2026-11-30",
+        "yearsCovered": 5,
+        "missingOhlcvFields": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "volume": 0
+        },
+        "invalidRecords": 0
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyIncome": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 6,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": [
+            "revenue",
+            "operatingIncome",
+            "netIncome"
+          ]
+        },
+        "annualBalanceSheet": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyBalanceSheet": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 6,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "annualCashFlow": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyCashFlow": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        }
+      },
+      "ratiosStatus": "available",
+      "corporateActions": {
+        "status": "available",
+        "dividendsCount": 56,
+        "splitsCount": 6
+      },
+      "durationMs": 4005,
+      "overallStatus": "COMPLETE",
+      "missingFieldsSummary": []
+    },
+    {
+      "symbol": "NVDA",
+      "market": "US",
+      "exchange": "US",
+      "provider": "fmp",
+      "providerName": "Financial Modeling Prep",
+      "configured": true,
+      "marketSupported": true,
+      "profile": {
+        "status": "available",
+        "companyName": "NVIDIA Corporation",
+        "exchange": "NASDAQ",
+        "currency": "USD",
+        "sector": "Technology",
+        "industry": "Semiconductors",
+        "missingFields": []
+      },
+      "historicalPrices": {
+        "status": "available",
+        "recordCount": 1255,
+        "earliestDate": "2021-11-30",
+        "latestDate": "2026-11-30",
+        "yearsCovered": 5,
+        "missingOhlcvFields": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "volume": 0
+        },
+        "invalidRecords": 0
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyIncome": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "revenue",
+            "operatingIncome",
+            "netIncome"
+          ],
+          "reason": "Not available on current FMP plan: HTTP 402: Premium Query Parameter: 'Special Parameters : The values for 'limit' must be between 0 and 5 based on your current subscription. Please visit our subscription page to upgrade your plan at https://financialmodelingprep.com/"
+        },
+        "annualBalanceSheet": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyBalanceSheet": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "totalAssets",
+            "totalEquity",
+            "totalDebt"
+          ],
+          "reason": "Not available on current FMP plan: HTTP 402: Premium Query Parameter: 'Special Parameters : The values for 'limit' must be between 0 and 5 based on your current subscription. Please visit our subscription page to upgrade your plan at https://financialmodelingprep.com/"
+        },
+        "annualCashFlow": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyCashFlow": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "freeCashFlow"
+          ],
+          "reason": "Not available on current FMP plan: HTTP 402: Premium Query Parameter: 'Special Parameters : The values for 'limit' must be between 0 and 5 based on your current subscription. Please visit our subscription page to upgrade your plan at https://financialmodelingprep.com/"
+        }
+      },
+      "ratiosStatus": "available",
+      "corporateActions": {
+        "status": "unavailable",
+        "dividendsCount": 0,
+        "splitsCount": 0,
+        "reason": "Dividends/splits are served via yfinance or EODHD fallback"
+      },
+      "durationMs": 3864,
+      "overallStatus": "PARTIAL",
+      "missingFieldsSummary": []
+    },
+    {
+      "symbol": "NVDA",
+      "market": "US",
+      "exchange": "US",
+      "provider": "eodhd",
+      "providerName": "EODHD",
+      "configured": true,
+      "marketSupported": true,
+      "profile": {
+        "status": "subscription_restricted",
+        "companyName": null,
+        "exchange": null,
+        "currency": null,
+        "sector": null,
+        "industry": null,
+        "missingFields": [],
+        "reason": "Restricted on current EODHD plan: HTTP 403: Only EOD data allowed for free users. Please, contact our support team: support@eodhistoricaldata.com"
+      },
+      "historicalPrices": {
+        "status": "available",
+        "recordCount": 250,
+        "earliestDate": "2025-12-01",
+        "latestDate": "2026-11-27",
+        "yearsCovered": 0.99,
+        "missingOhlcvFields": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "volume": 0
+        },
+        "invalidRecords": 0
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "revenue",
+            "grossProfit",
+            "operatingIncome",
+            "netIncome",
+            "epsDiluted"
+          ],
+          "reason": "Restricted on current EODHD plan: HTTP 403: Only EOD data allowed for free users. Please, contact our support team: support@eodhistoricaldata.com"
+        },
+        "quarterlyIncome": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "revenue",
+            "operatingIncome",
+            "netIncome"
+          ],
+          "reason": "Restricted on current EODHD plan: HTTP 403: Only EOD data allowed for free users. Please, contact our support team: support@eodhistoricaldata.com"
+        },
+        "annualBalanceSheet": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "totalAssets",
+            "totalLiabilities",
+            "totalEquity",
+            "totalDebt",
+            "cashAndEquivalents"
+          ],
+          "reason": "Restricted on current EODHD plan: HTTP 403: Only EOD data allowed for free users. Please, contact our support team: support@eodhistoricaldata.com"
+        },
+        "quarterlyBalanceSheet": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "totalAssets",
+            "totalEquity",
+            "totalDebt"
+          ],
+          "reason": "Restricted on current EODHD plan: HTTP 403: Only EOD data allowed for free users. Please, contact our support team: support@eodhistoricaldata.com"
+        },
+        "annualCashFlow": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "capitalExpenditure",
+            "freeCashFlow"
+          ],
+          "reason": "Restricted on current EODHD plan: HTTP 403: Only EOD data allowed for free users. Please, contact our support team: support@eodhistoricaldata.com"
+        },
+        "quarterlyCashFlow": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "freeCashFlow"
+          ],
+          "reason": "Restricted on current EODHD plan: HTTP 403: Only EOD data allowed for free users. Please, contact our support team: support@eodhistoricaldata.com"
+        }
+      },
+      "ratiosStatus": "subscription_restricted",
+      "corporateActions": {
+        "status": "available",
+        "dividendsCount": 57,
+        "splitsCount": 6
+      },
+      "durationMs": 2164,
+      "overallStatus": "PARTIAL",
+      "missingFieldsSummary": []
+    },
+    {
+      "symbol": "AAPL",
+      "market": "US",
+      "exchange": "US",
+      "provider": "yfinance",
+      "providerName": "yfinance",
+      "configured": true,
+      "marketSupported": true,
+      "profile": {
+        "status": "available",
+        "companyName": "Apple Inc.",
+        "exchange": "NMS",
+        "currency": "USD",
+        "sector": "Technology",
+        "industry": "Consumer Electronics",
+        "missingFields": []
+      },
+      "historicalPrices": {
+        "status": "available",
+        "recordCount": 1255,
+        "earliestDate": "2021-11-30",
+        "latestDate": "2026-11-30",
+        "yearsCovered": 5,
+        "missingOhlcvFields": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "volume": 0
+        },
+        "invalidRecords": 0
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyIncome": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 6,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "annualBalanceSheet": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyBalanceSheet": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 7,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "annualCashFlow": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyCashFlow": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 7,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        }
+      },
+      "ratiosStatus": "available",
+      "corporateActions": {
+        "status": "available",
+        "dividendsCount": 93,
+        "splitsCount": 5
+      },
+      "durationMs": 3733,
+      "overallStatus": "COMPLETE",
+      "missingFieldsSummary": []
+    },
+    {
+      "symbol": "AAPL",
+      "market": "US",
+      "exchange": "US",
+      "provider": "fmp",
+      "providerName": "Financial Modeling Prep",
+      "configured": true,
+      "marketSupported": true,
+      "profile": {
+        "status": "available",
+        "companyName": "Apple Inc.",
+        "exchange": "NASDAQ",
+        "currency": "USD",
+        "sector": "Technology",
+        "industry": "Consumer Electronics",
+        "missingFields": []
+      },
+      "historicalPrices": {
+        "status": "available",
+        "recordCount": 1255,
+        "earliestDate": "2021-11-30",
+        "latestDate": "2026-11-30",
+        "yearsCovered": 5,
+        "missingOhlcvFields": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "volume": 0
+        },
+        "invalidRecords": 0
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyIncome": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "revenue",
+            "operatingIncome",
+            "netIncome"
+          ],
+          "reason": "Not available on current FMP plan: HTTP 402: Premium Query Parameter: 'Special Parameters : The values for 'limit' must be between 0 and 5 based on your current subscription. Please visit our subscription page to upgrade your plan at https://financialmodelingprep.com/"
+        },
+        "annualBalanceSheet": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyBalanceSheet": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "totalAssets",
+            "totalEquity",
+            "totalDebt"
+          ],
+          "reason": "Not available on current FMP plan: HTTP 402: Premium Query Parameter: 'Special Parameters : The values for 'limit' must be between 0 and 5 based on your current subscription. Please visit our subscription page to upgrade your plan at https://financialmodelingprep.com/"
+        },
+        "annualCashFlow": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "USD"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyCashFlow": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "freeCashFlow"
+          ],
+          "reason": "Not available on current FMP plan: HTTP 402: Premium Query Parameter: 'Special Parameters : The values for 'limit' must be between 0 and 5 based on your current subscription. Please visit our subscription page to upgrade your plan at https://financialmodelingprep.com/"
+        }
+      },
+      "ratiosStatus": "available",
+      "corporateActions": {
+        "status": "unavailable",
+        "dividendsCount": 0,
+        "splitsCount": 0,
+        "reason": "Dividends/splits are served via yfinance or EODHD fallback"
+      },
+      "durationMs": 4003,
+      "overallStatus": "PARTIAL",
+      "missingFieldsSummary": []
+    },
+    {
+      "symbol": "AAPL",
+      "market": "US",
+      "exchange": "US",
+      "provider": "eodhd",
+      "providerName": "EODHD",
+      "configured": true,
+      "marketSupported": true,
+      "profile": {
+        "status": "subscription_restricted",
+        "companyName": null,
+        "exchange": null,
+        "currency": null,
+        "sector": null,
+        "industry": null,
+        "missingFields": [],
+        "reason": "Restricted on current EODHD plan: HTTP 403: Only EOD data allowed for free users. Please, contact our support team: support@eodhistoricaldata.com"
+      },
+      "historicalPrices": {
+        "status": "available",
+        "recordCount": 250,
+        "earliestDate": "2025-12-01",
+        "latestDate": "2026-11-27",
+        "yearsCovered": 0.99,
+        "missingOhlcvFields": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "volume": 0
+        },
+        "invalidRecords": 0
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "revenue",
+            "grossProfit",
+            "operatingIncome",
+            "netIncome",
+            "epsDiluted"
+          ],
+          "reason": "Restricted on current EODHD plan: HTTP 403: Only EOD data allowed for free users. Please, contact our support team: support@eodhistoricaldata.com"
+        },
+        "quarterlyIncome": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "revenue",
+            "operatingIncome",
+            "netIncome"
+          ],
+          "reason": "Restricted on current EODHD plan: HTTP 403: Only EOD data allowed for free users. Please, contact our support team: support@eodhistoricaldata.com"
+        },
+        "annualBalanceSheet": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "totalAssets",
+            "totalLiabilities",
+            "totalEquity",
+            "totalDebt",
+            "cashAndEquivalents"
+          ],
+          "reason": "Restricted on current EODHD plan: HTTP 403: Only EOD data allowed for free users. Please, contact our support team: support@eodhistoricaldata.com"
+        },
+        "quarterlyBalanceSheet": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "totalAssets",
+            "totalEquity",
+            "totalDebt"
+          ],
+          "reason": "Restricted on current EODHD plan: HTTP 403: Only EOD data allowed for free users. Please, contact our support team: support@eodhistoricaldata.com"
+        },
+        "annualCashFlow": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "capitalExpenditure",
+            "freeCashFlow"
+          ],
+          "reason": "Restricted on current EODHD plan: HTTP 403: Only EOD data allowed for free users. Please, contact our support team: support@eodhistoricaldata.com"
+        },
+        "quarterlyCashFlow": {
+          "status": "subscription_restricted",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "freeCashFlow"
+          ],
+          "reason": "Restricted on current EODHD plan: HTTP 403: Only EOD data allowed for free users. Please, contact our support team: support@eodhistoricaldata.com"
+        }
+      },
+      "ratiosStatus": "subscription_restricted",
+      "corporateActions": {
+        "status": "available",
+        "dividendsCount": 58,
+        "splitsCount": 4
+      },
+      "durationMs": 4993,
+      "overallStatus": "PARTIAL",
+      "missingFieldsSummary": []
+    },
+    {
+      "symbol": "7203.T",
+      "market": "OTHER",
+      "exchange": "TSE",
+      "provider": "yfinance",
+      "providerName": "yfinance",
+      "configured": true,
+      "marketSupported": true,
+      "profile": {
+        "status": "available",
+        "companyName": "Toyota Motor Corporation",
+        "exchange": "JPX",
+        "currency": "JPY",
+        "sector": "Consumer Cyclical",
+        "industry": "Auto Manufacturers",
+        "missingFields": []
+      },
+      "historicalPrices": {
+        "status": "available",
+        "recordCount": 1220,
+        "earliestDate": "2021-11-30",
+        "latestDate": "2026-11-27",
+        "yearsCovered": 4.99,
+        "missingOhlcvFields": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "volume": 0
+        },
+        "invalidRecords": 0
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "JPY"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyIncome": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 6,
+          "currencies": [
+            "JPY"
+          ],
+          "missingKeyFields": []
+        },
+        "annualBalanceSheet": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 5,
+          "currencies": [
+            "JPY"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyBalanceSheet": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 7,
+          "currencies": [
+            "JPY"
+          ],
+          "missingKeyFields": []
+        },
+        "annualCashFlow": {
+          "status": "available",
+          "requestedPeriods": 5,
+          "availablePeriods": 4,
+          "currencies": [
+            "JPY"
+          ],
+          "missingKeyFields": []
+        },
+        "quarterlyCashFlow": {
+          "status": "available",
+          "requestedPeriods": 8,
+          "availablePeriods": 5,
+          "currencies": [
+            "JPY"
+          ],
+          "missingKeyFields": []
+        }
+      },
+      "ratiosStatus": "available",
+      "corporateActions": {
+        "status": "available",
+        "dividendsCount": 55,
+        "splitsCount": 1
+      },
+      "durationMs": 4946,
+      "overallStatus": "COMPLETE",
+      "missingFieldsSummary": []
+    },
+    {
+      "symbol": "7203.T",
+      "market": "OTHER",
+      "exchange": "TSE",
+      "provider": "fmp",
+      "providerName": "Financial Modeling Prep",
+      "configured": true,
+      "marketSupported": false,
+      "overallStatus": "SKIPPED_MARKET",
+      "profile": {
+        "status": "unavailable",
+        "companyName": null,
+        "exchange": null,
+        "currency": null,
+        "sector": null,
+        "industry": null,
+        "missingFields": [],
+        "reason": "Financial Modeling Prep is configured for US stocks only (skipped for OTHER)"
+      },
+      "historicalPrices": {
+        "status": "unavailable",
+        "recordCount": 0,
+        "earliestDate": null,
+        "latestDate": null,
+        "yearsCovered": null,
+        "missingOhlcvFields": {},
+        "invalidRecords": 0,
+        "reason": "Financial Modeling Prep is configured for US stocks only (skipped for OTHER)"
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for OTHER)"
+        },
+        "quarterlyIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for OTHER)"
+        },
+        "annualBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for OTHER)"
+        },
+        "quarterlyBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for OTHER)"
+        },
+        "annualCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for OTHER)"
+        },
+        "quarterlyCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [],
+          "reason": "Financial Modeling Prep is configured for US stocks only (skipped for OTHER)"
+        }
+      },
+      "ratiosStatus": "unavailable",
+      "corporateActions": {
+        "status": "unavailable",
+        "dividendsCount": 0,
+        "splitsCount": 0,
+        "reason": "Financial Modeling Prep is configured for US stocks only (skipped for OTHER)"
+      },
+      "missingFieldsSummary": [],
+      "durationMs": 0
+    },
+    {
+      "symbol": "7203.T",
+      "market": "OTHER",
+      "exchange": "TSE",
+      "provider": "eodhd",
+      "providerName": "EODHD",
+      "configured": true,
+      "marketSupported": true,
+      "profile": {
+        "status": "unavailable",
+        "companyName": null,
+        "exchange": null,
+        "currency": null,
+        "sector": null,
+        "industry": null,
+        "missingFields": [],
+        "reason": "HTTP 404: Symbol not found"
+      },
+      "historicalPrices": {
+        "status": "unavailable",
+        "recordCount": 0,
+        "earliestDate": null,
+        "latestDate": null,
+        "yearsCovered": null,
+        "missingOhlcvFields": {},
+        "invalidRecords": 0,
+        "reason": "HTTP 404: Ticker Not Found."
+      },
+      "statements": {
+        "annualIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "revenue",
+            "grossProfit",
+            "operatingIncome",
+            "netIncome",
+            "epsDiluted"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "quarterlyIncome": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "revenue",
+            "operatingIncome",
+            "netIncome"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "annualBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "totalAssets",
+            "totalLiabilities",
+            "totalEquity",
+            "totalDebt",
+            "cashAndEquivalents"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "quarterlyBalanceSheet": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "totalAssets",
+            "totalEquity",
+            "totalDebt"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "annualCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 5,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "capitalExpenditure",
+            "freeCashFlow"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        },
+        "quarterlyCashFlow": {
+          "status": "unavailable",
+          "requestedPeriods": 8,
+          "availablePeriods": 0,
+          "currencies": [],
+          "missingKeyFields": [
+            "operatingCashFlow",
+            "freeCashFlow"
+          ],
+          "reason": "HTTP 404: Symbol not found"
+        }
+      },
+      "ratiosStatus": "unavailable",
+      "corporateActions": {
+        "status": "available",
+        "dividendsCount": 0,
+        "splitsCount": 0
+      },
+      "durationMs": 1781,
+      "overallStatus": "UNAVAILABLE",
+      "missingFieldsSummary": []
+    }
+  ]
+}

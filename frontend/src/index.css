@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  /* Light Theme — Institutional cool-white, deep midnight blue, muted steel blue, soft icy highlights */
+  --bg-canvas: #f7f9fc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eff3f8;
+  --bg-hover: #e5ecf4;
+
+  --text-primary: #142233;
+  --text-secondary: #4a5b6e;
+  --text-muted: #708194;
+
+  --accent-primary: #183654;
+  --accent-primary-hover: #10273e;
+  --accent-on-primary: #ffffff;
+  --accent-primary-soft: #e9f1fa;
+  --accent-primary-border: #c3d5e8;
+  --accent-secondary: #4e7193;
+
+  /* Semantic financial indicators: muted green positive, muted red negative */
+  --bull: #1b6a4a;
+  --bull-bg: #ecf7f2;
+  --bull-border: #bee0d0;
+
+  --bear: #9e3034;
+  --bear-bg: #fdf2f2;
+  --bear-border: #eec8ca;
+
+  --warn: #9e5510;
+  --warn-bg: #fef7ec;
+  --warn-border: #eed5aa;
+
+  --info: #2a5b84;
+  --info-bg: #edf4fb;
+  --info-border: #c5d9ec;
+
+  --border-subtle: #dce3ec;
+  --border-strong: #c2cdd9;
+
+  /* Typography — Inter for UI/tables/body, Source Serif 4 for editorial report headings */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-editorial: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* Dark Theme — Calm deep slate-midnight surfaces, soft cool-white text, luminous steel-icy accents */
+[data-theme="dark"] {
+  --bg-canvas: #0d1520;
+  --bg-surface: #131e2c;
+  --bg-subtle: #182536;
+  --bg-hover: #1f3045;
+
+  --text-primary: #e6eef7;
+  --text-secondary: #9eb0c4;
+  --text-muted: #73879e;
+
+  --accent-primary: #72a7dc;
+  --accent-primary-hover: #8bb8e6;
+  --accent-on-primary: #0d1520;
+  --accent-primary-soft: rgba(114, 167, 220, 0.14);
+  --accent-primary-border: #2c4a6b;
+  --accent-secondary: #5e84ab;
+
+  --bull: #48b484;
+  --bull-bg: rgba(72, 180, 132, 0.12);
+  --bull-border: #235440;
+
+  --bear: #e07078;
+  --bear-bg: rgba(224, 112, 120, 0.12);
+  --bear-border: #5c2a30;
+
+  --warn: #e5a952;
+  --warn-bg: rgba(229, 169, 82, 0.12);
+  --warn-border: #5c4321;
+
+  --info: #7ab0e0;
+  --info-bg: rgba(122, 176, 224, 0.12);
+  --info-border: #2b4b6b;
+
+  --border-subtle: #223347;
+  --border-strong: #324963;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border-subtle);
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.source-item:target {
+  background-color: var(--accent-primary-soft);
+  transition: background-color 300ms ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  letter-spacing: -0.015em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
