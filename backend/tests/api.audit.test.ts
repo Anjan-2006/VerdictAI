@@ -1,11 +1,12 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import request from "supertest";
 import mongoose from "mongoose";
-import { connectDatabase, disconnectDatabase } from "../src/config/database";
 import { createApp } from "../src/app";
 import { ResearchModel } from "../src/models/research.model";
 import { AppError, ProviderError } from "../src/utils/errors";
 import { scrubUrl } from "../src/utils/logger";
+
+const AUDIT_DB_URI = "mongodb://127.0.0.1:27017/verdictai_audit_test";
 
 /**
  * Comprehensive HTTP API Audit Test Suite (PHASES 3, 4, 5, 6).
@@ -115,7 +116,7 @@ function makeMockWorkflowResult(symbol: string, question: string, status: "compl
 
 describe("Complete Backend API Audit", () => {
   beforeAll(async () => {
-    await connectDatabase();
+    await mongoose.connect(AUDIT_DB_URI, { serverSelectionTimeoutMS: 10_000 });
   });
 
   beforeEach(async () => {
@@ -149,7 +150,7 @@ describe("Complete Backend API Audit", () => {
 
   afterAll(async () => {
     await mongoose.connection.dropDatabase().catch(() => undefined);
-    await disconnectDatabase();
+    await mongoose.disconnect();
   });
 
   describe("Health, Root, 404 & Secret Redaction", () => {
